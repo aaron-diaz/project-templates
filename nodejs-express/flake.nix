@@ -17,8 +17,10 @@
             nodePackages.pnpm
             nodePackages.typescript
             nodePackages.nodemon
-            # native compilation deps (for bcrypt, etc.)
+            
             python3 gcc gnumake pkg-config
+            postgresql_15
+            prisma_7
           ];
 
           shellHook = ''
