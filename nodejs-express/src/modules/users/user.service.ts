@@ -19,7 +19,7 @@ export const create = async (data: CreateUserInput) => {
 };
 
 export const update = async (id: number, data: UpdateUserInput) => {
-  await findById(id); // ensures existence
+  await findById(id);
   return prisma.user.update({ where: { id }, data });
 };
 
