@@ -1,14 +1,15 @@
 import { Router } from 'express';
 import * as userController from './user.controller';
-import { validate } from '../../middleware/validate';      // optional
-import { createUserSchema, updateUserSchema } from './user.validation';
+import { validate } from '../../middleware/validate';
+import { updateUserSchema } from './user.validation';
+import { signupSchema } from "./../auth/auth.validation";
 
 const router = Router();
 
 router
   .route('/')
   .get(userController.getUsers)
-  .post(validate(createUserSchema), userController.createUser);   // with validation
+  .post(validate(signupSchema), userController.createUser);
 
 router
   .route('/:id')

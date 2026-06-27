@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import { email, name, passwordObject } from '../../validation/common';
+import { email, username, passwordSchema } from '../../utils/commonValidation';
 
 export const signupSchema = z.object({
   email,
-  password: passwordObject,
-  name: name.optional(),
+  username,
+  password: passwordSchema
 });
 
 export type SignupInput = z.infer<typeof signupSchema>;

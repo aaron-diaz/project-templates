@@ -1,7 +1,8 @@
 node_modules/
+.direnv/
 dist/
 .env
 *.log
-# Prisma (if you ever use SQLite)
+data/
 *.db
 *.db-journal
